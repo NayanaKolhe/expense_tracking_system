@@ -1,0 +1,34 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --shell-bg: #f4f7fb;
+  --panel-bg: #ffffff;
+  --panel-border: #d9e4f0;
+  --text-main: #17324d;
+  --text-muted: #5b6b7f;
+  --nav-start: #1f3c88;
+  --nav-end: #0f766e;
+  --brand-accent: #1d4ed8;
+  --brand-accent-strong: #0f766e;
+  --brand-accent-soft: #dbeafe;
+  --danger-soft: #fff1f2;
+  --danger-border: #fecdd3;
+  --danger-text: #be123c;
+  --shadow-soft: 0 12px 30px rgba(23, 50, 77, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Trebuchet MS', 'Verdana', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--shell-bg);
+  color: var(--text-main);
+}
+
+html, body {
+  height: 100%;
+}

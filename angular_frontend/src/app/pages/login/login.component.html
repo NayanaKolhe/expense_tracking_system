@@ -1,0 +1,83 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>{{ isLoginMode ? 'Login' : 'Register' }}</h2>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Login Form -->
+    <form *ngIf="isLoginMode" [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder="Enter username"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Enter password"
+          class="form-control">
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.valid" class="btn btn-primary">
+        Login
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form *ngIf="!isLoginMode" [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-form">
+      <div class="form-group">
+        <label for="reg-username">Username:</label>
+        <input
+          type="text"
+          id="reg-username"
+          formControlName="username"
+          placeholder="Enter username"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password:</label>
+        <input
+          type="password"
+          id="reg-password"
+          formControlName="password"
+          placeholder="Enter password"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email (optional):</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter email"
+          class="form-control">
+      </div>
+
+      <button type="submit" [disabled]="!registerForm.valid" class="btn btn-primary">
+        Register
+      </button>
+    </form>
+
+    <div class="auth-toggle">
+      <button type="button" (click)="toggleMode()" class="btn btn-link">
+        {{ isLoginMode ? 'Need an account? Register' : 'Already have an account? Login' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<section class="dashboard-main">
+  <div class="dashboard-heading">
+    <div>
+      <h2>Expense Dashboard</h2>
+      <p class="page-copy">Track recent spending, manage entries, and jump into analytics or reports.</p>
+    </div>
+    <button class="btn btn-primary" (click)="onAddExpense()">Add Expense</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <div class="stats-grid" *ngIf="expenses.length > 0">
+    <article class="stat-card">
+      <span class="stat-label">Total Records</span>
+      <strong class="stat-value">{{ expenses.length }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Latest Entry</span>
+      <strong class="stat-value">{{ expenses[0].date | date:'mediumDate' }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Total Spend</span>
+      <strong class="stat-value">${{ getTotalSpent() | number:'1.2-2' }}</strong>
+    </article>
+  </div>
+
+  <div *ngIf="expenses.length === 0" class="no-expenses">No expenses found. Use the left panel or the button above to create your first record.</div>
+
+  <div *ngIf="expenses.length > 0" class="expense-table-wrap">
+    <table class="expense-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let expense of expenses; trackBy: trackByExpenseId">
+          <td>{{ expense.date | date:'mediumDate' }}</td>
+          <td>{{ expense.category }}</td>
+          <td>{{ expense.notes || expense.notes }}</td>
+          <td>${{ expense.amount | number:'1.2-2' }}</td>
+          <td>
+            <button class="btn btn-edit" (click)="openEditPopup(expense)">Edit</button>
+            <button class="btn btn-delete" (click)="deleteExpense(expense)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-overlay" *ngIf="isEditPopupOpen">
+    <div class="modal-card">
+      <h3>Edit Expense</h3>
+      <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+        <div class="form-row"><label>Amount</label><input type="number" formControlName="amount" step="0.01" /></div>
+        <div class="form-row">
+          <label>Category</label>
+          <select formControlName="category">
+            <option value="">Select category</option>
+            <option value="Food">Food</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Bills">Bills</option>
+            <option value="Education">Education</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-row"><label>Description</label><input type="text" formControlName="notes" /></div>
+        <div class="form-row"><label>Date</label><input type="date" formControlName="date" /></div>
+        <div class="button-row">
+          <button class="btn btn-primary" type="submit" [disabled]="editForm.invalid">Save</button>
+          <button class="btn btn-secondary" type="button" (click)="closeEditPopup()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+<div class="analytics-container">
+  <div class="analytics-header">
+    <div>
+      <h2>Expense Analytics</h2>
+      <p class="page-copy">Review your spending with interactive charts. Hover over any chart element to see values.</p>
+    </div>
+
+    <div class="period-selector">
+      <div class="filter-field">
+        <label for="startDate">Start Date</label>
+        <input id="startDate" type="date" [(ngModel)]="startDate" (change)="applyDateFilter()" class="form-control" />
+      </div>
+      <div class="filter-field">
+        <label for="endDate">End Date</label>
+        <input id="endDate" type="date" [(ngModel)]="endDate" (change)="applyDateFilter()" class="form-control" />
+      </div>
+      <br/>
+      <label *ngIf="errorMessage" class="date-error">{{ errorMessage }}</label>
+    </div>
+  </div>
+
+  <div class="range-chip">Showing: {{ getDateRangeLabel() }}</div>
+
+  <!-- Summary cards -->
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="card-content">
+        <h3>Total Spent</h3>
+        <p class="card-value">${{ getTotalSpent().toFixed(2) }}</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="card-content">
+        <h3>Number of Expenses</h3>
+        <p class="card-value">{{ filteredExpenses.length }}</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="card-content">
+        <h3>Average Daily</h3>
+        <p class="card-value">${{ getAverageDaily().toFixed(2) }}</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="card-content">
+        <h3>Categories Used</h3>
+        <p class="card-value">{{ getCategoryData().length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-section">
+
+    <!-- Doughnut chart by category -->
+    <div class="chart-container">
+      <h3>Spending by Category</h3>
+      <ng-container *ngIf="doughnutData.labels?.length; else noChartData">
+        <div class="donut-wrap">
+          <div class="donut-canvas">
+            <canvas baseChart [data]="doughnutData" [options]="doughnutOptions" type="doughnut"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item" *ngFor="let item of getCategoryData()">
+              <span class="legend-swatch" [style.background]="item.color"></span>
+              <span class="legend-label">{{ item.label }}</span>
+              <!-- <span class="legend-value">${{ item.amount.toFixed(2) }} ({{ item.percentage.toFixed(1) }}%)</span> -->
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Bar chart by category -->
+    <div class="chart-container">
+      <h3>Bar Chart by Category</h3>
+      <ng-container *ngIf="categoryBarData.labels?.length; else noChartData">
+        <canvas baseChart [data]="categoryBarData" [options]="categoryBarOptions" type="bar"></canvas>
+      </ng-container>
+    </div>
+
+    <!-- Bar chart by month -->
+    <div class="chart-container">
+      <h3>Bar Chart by Month</h3>
+      <ng-container *ngIf="monthlyBarData.labels?.length; else noChartData">
+        <canvas baseChart [data]="monthlyBarData" [options]="monthlyBarOptions" type="bar"></canvas>
+      </ng-container>
+    </div>
+
+  </div>
+
+  <!-- Top categories -->
+  <div class="top-categories">
+    <h3>Top Spending Categories</h3>
+    <div class="categories-list">
+      <div class="category-rank" *ngFor="let category of getTopCategories(); let i = index">
+        <div class="rank-number">{{ i + 1 }}</div>
+        <div class="category-info">
+          <span class="category-name">{{ category.label }}</span>
+          <span class="category-amount">${{ category.amount.toFixed(2) }}</span>
+        </div>
+        <div class="category-percentage">{{ category.percentage.toFixed(1) }}%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent expenses -->
+  <div class="recent-expenses">
+    <h3>Recent Expenses</h3>
+    <div *ngIf="filteredExpenses.length === 0" class="no-expenses">
+      No expenses found for the selected period.
+    </div>
+    <div class="expense-table" *ngIf="filteredExpenses.length > 0">
+      <div class="table-header">
+        <div>Date</div>
+        <div>Category</div>
+        <div>Description</div>
+        <div>Amount</div>
+      </div>
+      <div class="table-row" *ngFor="let expense of filteredExpenses.slice(0, 10)">
+        <div>{{ expense.date | date:'shortDate' }}</div>
+        <div>{{ expense.category }}</div>
+        <div>{{ expense.notes }}</div>
+        <div>${{ expense.amount.toFixed(2) }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noChartData>
+  <div class="no-expenses">No chart data available for the selected date range.</div>
+</ng-template>

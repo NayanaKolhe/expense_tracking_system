@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+.venv/
+.env/
+.
+*.pyc
+*.log
+
+# Angular
+angular_frontend/node_modules/
+angular_frontend/dist/
+angular_frontend/out-tsc/
+angular_frontend/.angular/

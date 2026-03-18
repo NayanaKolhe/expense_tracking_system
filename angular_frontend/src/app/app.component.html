@@ -1,0 +1,51 @@
+<div class="app-container">
+  <header class="app-header" *ngIf="isLoggedIn">
+    <h1>{{title}}</h1>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </header>
+
+  <header class="app-header" *ngIf="!isLoggedIn">
+    <h1>{{title}}</h1>
+  </header>
+
+  <div class="app-shell" *ngIf="isLoggedIn; else authContent">
+    <aside class="side-panel">
+      <nav class="side-nav">
+        <a
+          [routerLink]="['/expenses/dashboard']"
+          class="side-link"
+          [class.active]="isActiveTab('dashboard')">
+          Dashboard
+        </a>
+        <a
+          [routerLink]="['/expenses/add']"
+          class="side-link"
+          [class.active]="isActiveTab('add')">
+          Add Expense
+        </a>
+        <a
+          [routerLink]="['/expenses/analytics']"
+          class="side-link"
+          [class.active]="isActiveTab('analytics')">
+          Analytics
+        </a>
+        <a
+          [routerLink]="['/expenses/report']"
+          class="side-link"
+          [class.active]="isActiveTab('report')">
+          Report
+        </a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <ng-template #authContent>
+    <main class="app-main">
+      <router-outlet></router-outlet>
+    </main>
+  </ng-template>
+</div>

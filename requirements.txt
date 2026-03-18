@@ -1,0 +1,9 @@
+streamlit==1.35.0
+flask==3.0.3
+flask-bcrypt==1.0.1
+PyJWT==2.8.0
+mysql-connector-python==8.0.33
+pandas
+requests==2.31.0
+pytest==8.3.2
+Flask-CORS==4.0.0

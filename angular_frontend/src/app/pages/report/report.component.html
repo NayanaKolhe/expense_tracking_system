@@ -1,0 +1,51 @@
+<div class="report-container">
+  <div class="report-header">
+    <div>
+      <h2>Expense Report</h2>
+      <p class="page-copy">Generate a full report by default, or narrow it to a custom date range before printing or exporting to PDF.</p>
+    </div>
+
+    <div class="report-actions">
+      <button class="btn btn-primary" (click)="printReport()" [disabled]="filtered.length === 0">Print</button>
+      <button class="btn btn-secondary" (click)="exportPdf()" [disabled]="filtered.length === 0">Export PDF</button>
+    </div>
+  </div>
+
+  <div class="report-filters">
+    <div>
+      <label for="start">Start Date</label>
+      <input id="start" type="date" [(ngModel)]="startDate" (change)="applyFilter()">
+    </div>
+    <div>
+      <label for="end">End Date</label>
+      <input id="end" type="date" [(ngModel)]="endDate" (change)="applyFilter()">
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-light" type="button" (click)="clearFilter()">All Records</button>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
+
+  <div class="report-summary">
+    <p>Total records: <strong>{{ filtered.length }}</strong></p>
+    <p>Total amount: <strong>${{ getTotal().toFixed(2) }}</strong></p>
+  </div>
+
+  <div class="empty-state" *ngIf="filtered.length === 0">No expenses found for the selected date range.</div>
+
+  <div class="report-table" *ngIf="filtered.length > 0">
+    <div class="header-row">
+      <div>Date</div>
+      <div>Category</div>
+      <div>Description</div>
+      <div class="amount-col">Amount</div>
+    </div>
+    <div class="data-row" *ngFor="let expense of filtered">
+      <div>{{ expense.date | date:'mediumDate' }}</div>
+      <div>{{ expense.category }}</div>
+      <div>{{ expense.notes }}</div>
+      <div class="amount-col">${{ expense.amount | number:'1.2-2' }}</div>
+    </div>
+  </div>
+</div>
